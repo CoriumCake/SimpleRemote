@@ -99,6 +99,9 @@ tools/      Python converters that build the assets from the upstream databases
 server/     Optional Cloudflare Worker + D1 for opt-in anonymous code statistics
 ```
 
+To deploy the stats server, follow [`server/README.md`](server/README.md); `server/wrangler.toml`
+ships with a placeholder `database_id` that must be replaced with the id printed by `wrangler d1 create`.
+
 ## Build
 
 ```bash
@@ -143,7 +146,8 @@ with the brand, the model number (usually on the back of the remote) and the dev
 
 ## Credits and licenses
 
-SimpleRemote stands on these open projects:
+SimpleRemote's own code is released under the [MIT License](LICENSE). The bundled third-party code and
+data listed below keep their own licenses:
 
 | Project | Used for | License |
 |---|---|---|

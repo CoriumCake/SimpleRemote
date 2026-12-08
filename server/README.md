@@ -6,11 +6,15 @@ Receives the app's opt-in anonymous "this code worked / didn't" results
 ```sh
 cd server
 npx wrangler login
-npx wrangler d1 create simpleremote-stats        # copy database_id into wrangler.toml
+npx wrangler d1 create simpleremote-stats        # prints a database_id (see below)
 npx wrangler d1 execute simpleremote-stats --remote --file schema.sql
 npx wrangler secret put STATS_READ_KEY           # any long random string
 npx wrangler deploy                              # prints https://simpleremote-stats.<you>.workers.dev
 ```
+
+`wrangler.toml` is committed with a placeholder, `database_id = "REPLACE_WITH_ID_FROM_wrangler_d1_create"`.
+Replace it with the `database_id` printed by `wrangler d1 create` before running the `d1 execute` and
+`deploy` commands.
 
 Build the app with the endpoint:
 

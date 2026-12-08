@@ -2,6 +2,7 @@ package com.simpleremote.ir
 
 import android.content.Context
 import android.hardware.ConsumerIrManager
+import com.simpleremote.BuildConfig
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.sync.Mutex
@@ -29,7 +30,9 @@ class IrTransmitter(context: Context) {
                     // ACs ignore a second frame that follows too closely (SmartIR uses 0.5 s too).
                     if (i > 0) delay(MULTI_SIGNAL_GAP_MS)
                     val f = pickFrequency(m, s.frequencyHz)
-                    android.util.Log.d("SimpleRemoteIR", "transmit f=$f n=${s.pattern.size} us=${s.durationMicros} ranges=${m.carrierFrequencies?.joinToString { "${it.minFrequency}-${it.maxFrequency}" }} pattern=${s.pattern.joinToString(",")}")
+                    if (BuildConfig.DEBUG) {
+                        android.util.Log.d("SimpleRemoteIR", "transmit f=$f n=${s.pattern.size} us=${s.durationMicros} ranges=${m.carrierFrequencies?.joinToString { "${it.minFrequency}-${it.maxFrequency}" }} pattern=${s.pattern.joinToString(",")}")
+                    }
                     m.transmit(f, s.pattern)
                 }
             }
